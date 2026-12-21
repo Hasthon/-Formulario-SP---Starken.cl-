@@ -1,19 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { ALL_COMMUNES } from '../data/communes';
-import { validateRut, formatRut, isValidUrl } from '../utils/rutValidator';
+import { validateRut, formatRut } from '../utils/rutValidator';
 import { CheckCircle2, ChevronDown, Check } from 'lucide-react';
-
-const ECOMMERCE_PLATFORMS = [
-  'Shopify',
-  'WooCommerce',
-  'Bsale',
-  'Jumpseller',
-  'Prestashop',
-  'Magento',
-  'Vtex',
-  'WordPress',
-  'Otra'
-];
 
 // Dropdown estilizado siguiendo el lineamiento de los demás inputs (#009239 en foco, bordes y tipografía consistentes)
 function CustomDropdown({ value, onChange, onBlur, options, placeholder, hasError, searchable = false }) {
@@ -290,12 +278,8 @@ export default function SoyStarkenForm({ optionType = 'benefits', onSubmitted })
 
   // Option 2 state (Beneficios + Integración API)
   const [form2, setForm2] = useState({
-    razonSocial: '',
     rut: '',
-    tieneWeb: 'si',
-    paginaWeb: '',
-    plataforma: '',
-    otraPlataforma: '',
+    nombre: '',
     correo: '',
     celular: '',
     terminos: false,
@@ -346,11 +330,13 @@ export default function SoyStarkenForm({ optionType = 'benefits', onSubmitted })
     let finalVal = val;
     if (field === 'rut') {
       finalVal = formatRut(val);
+    } else if (field === 'nombre') {
+      // No se permiten números en el campo nombre
+      finalVal = val.replace(/[0-9]/g, '');
     } else if (field === 'celular') {
       // Solo numérico, sin letras ni símbolos, máximo 9 dígitos
       finalVal = val.replace(/\D/g, '').slice(0, 9);
     }
-    // En razonSocial sí se pueden ingresar números, se mantiene sin filtro
     setForm2((prev) => ({ ...prev, [field]: finalVal }));
   };
 
@@ -397,30 +383,19 @@ export default function SoyStarkenForm({ optionType = 'benefits', onSubmitted })
 
   // Validations for Option 2 (Beneficios + Integración API)
   const errors2 = {};
-  if (!form2.razonSocial.trim()) {
-    errors2.razonSocial = 'Ingrese razón social.';
-  } else if (form2.razonSocial.trim().length < 3) {
-    errors2.razonSocial = 'Ingrese al menos 3 caracteres.';
-  }
-
   if (!form2.rut.trim()) {
     errors2.rut = 'Ingrese un RUT válido.';
   } else if (!validateRut(form2.rut)) {
     errors2.rut = 'RUT inválido. Ejemplo: 12345678-9';
   }
 
-  if (form2.tieneWeb === 'si') {
-    if (!form2.paginaWeb.trim()) {
-      errors2.paginaWeb = 'Ingrese una página web válida.';
-    } else if (!isValidUrl(form2.paginaWeb)) {
-      errors2.paginaWeb = 'Ingrese una URL válida (ej: www.ejemplo.cl).';
-    }
-
-    if (!form2.plataforma) {
-      errors2.plataforma = 'Seleccione su plataforma de ecommerce.';
-    } else if (form2.plataforma === 'Otra' && !form2.otraPlataforma.trim()) {
-      errors2.otraPlataforma = 'Ingrese el nombre de su plataforma.';
-    }
+  const cleanNombre2 = form2.nombre.trim();
+  if (!cleanNombre2) {
+    errors2.nombre = 'Ingrese un nombre válido.';
+  } else if (/\d/.test(cleanNombre2)) {
+    errors2.nombre = 'El nombre no puede contener números.';
+  } else if (cleanNombre2.length < 3) {
+    errors2.nombre = 'Ingrese un nombre válido.';
   }
 
   if (!form2.correo.trim() || !emailRegex.test(form2.correo)) {
@@ -445,21 +420,13 @@ export default function SoyStarkenForm({ optionType = 'benefits', onSubmitted })
     setSubmitted(true);
 
     if (isApi) {
-      const touchedFields = {
-        razonSocial: true,
+      setTouched({
         rut: true,
+        nombre: true,
         correo: true,
         celular: true,
         terminos: true
-      };
-      if (form2.tieneWeb === 'si') {
-        touchedFields.paginaWeb = true;
-        touchedFields.plataforma = true;
-        if (form2.plataforma === 'Otra') {
-          touchedFields.otraPlataforma = true;
-        }
-      }
-      setTouched(touchedFields);
+      });
     } else {
       setTouched({
         rut: true,
@@ -490,12 +457,8 @@ export default function SoyStarkenForm({ optionType = 'benefits', onSubmitted })
       comunicaciones: false
     });
     setForm2({
-      razonSocial: '',
       rut: '',
-      tieneWeb: 'si',
-      paginaWeb: '',
-      plataforma: '',
-      otraPlataforma: '',
+      nombre: '',
       correo: '',
       celular: '',
       terminos: false,
@@ -516,17 +479,7 @@ export default function SoyStarkenForm({ optionType = 'benefits', onSubmitted })
         <p className="text-sm text-gray-600 mb-6 leading-relaxed">
           {isApi ? (
             <>
-              Hemos recibido la solicitud para <strong>{form2.razonSocial}</strong>
-              {form2.tieneWeb === 'si' && form2.paginaWeb ? (
-                <>
-                  {' '}con integración web para la tienda{' '}
-                  <span className="text-[#009239] font-semibold">{form2.paginaWeb}</span>{' '}
-                  ({form2.plataforma === 'Otra' ? (form2.otraPlataforma || 'Otra') : (form2.plataforma || 'E-commerce')}).
-                </>
-              ) : (
-                ' con integración y beneficios personalizados.'
-              )}{' '}
-              Nuestro equipo se pondrá en contacto a la brevedad.
+              Hemos recibido la solicitud de <strong>{form2.nombre}</strong> (RUT <strong>{form2.rut}</strong>) para integración ecommerce. Nuestro equipo se pondrá en contacto a la brevedad.
             </>
           ) : (
             <>
@@ -694,28 +647,7 @@ export default function SoyStarkenForm({ optionType = 'benefits', onSubmitted })
       {isApi && (
         <div className="flex flex-col justify-between min-h-[390px]">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-3.5">
-            {/* 1. Razón social * */}
-            <div>
-              <label className="block font-nunito text-[14px] font-semibold text-[#303030] mb-1.5">
-                Razón social <span className="text-[#ff4d4f]">*</span>
-              </label>
-              <input
-                type="text"
-                value={form2.razonSocial}
-                onChange={(e) => handleForm2Change('razonSocial', e.target.value)}
-                onBlur={() => handleBlur('razonSocial')}
-                placeholder="Ej: Inversiones y Servicios SpA"
-                className={`w-full px-3.5 py-2.5 rounded-lg font-nunito text-[14px] md:text-[16px] bg-white border outline-none transition-colors text-[#303030] placeholder:text-[#94A3B8] placeholder:font-nunito placeholder:text-[14px] md:placeholder:text-[16px] ${showError('razonSocial')
-                    ? 'border-[#ff4d4f] shadow-[0_0_0_1px_#ff4d4f]'
-                    : 'border-[#d9d9d9] hover:border-[#b3b3b3] focus:border-[#009239]'
-                  }`}
-              />
-              {showError('razonSocial') && (
-                <p className="font-nunito text-xs text-[#ff4d4f] mt-1 font-normal">{errors2.razonSocial}</p>
-              )}
-            </div>
-
-            {/* 2. Rut empresa * */}
+            {/* 1. Rut empresa * */}
             <div>
               <label className="block font-nunito text-[14px] font-semibold text-[#303030] mb-1.5">
                 Rut empresa <span className="text-[#ff4d4f]">*</span>
@@ -726,7 +658,7 @@ export default function SoyStarkenForm({ optionType = 'benefits', onSubmitted })
                 value={form2.rut}
                 onChange={(e) => handleForm2Change('rut', e.target.value)}
                 onBlur={() => handleBlur('rut')}
-                placeholder="123456789-0"
+                placeholder="12345678-9"
                 className={`w-full px-3.5 py-2.5 rounded-lg font-nunito text-[14px] md:text-[16px] bg-white border outline-none transition-colors text-[#303030] placeholder:text-[#94A3B8] placeholder:font-nunito placeholder:text-[14px] md:placeholder:text-[16px] ${showError('rut')
                     ? 'border-[#ff4d4f] shadow-[0_0_0_1px_#ff4d4f]'
                     : 'border-[#d9d9d9] hover:border-[#b3b3b3] focus:border-[#009239]'
@@ -737,119 +669,29 @@ export default function SoyStarkenForm({ optionType = 'benefits', onSubmitted })
               )}
             </div>
 
-            {/* 3. ¿Cuentas con página web o ecommerce? */}
-            <div className="col-span-1 md:col-span-2 py-1">
-              <label className="block font-nunito text-[14px] font-semibold text-[#303030] mb-2">
-                ¿Cuentas con página web o ecommerce? <span className="text-[#ff4d4f]">*</span>
+            {/* 2. Nombre y apellido * */}
+            <div>
+              <label className="block font-nunito text-[14px] font-semibold text-[#303030] mb-1.5">
+                Nombre y apellido <span className="text-[#ff4d4f]">*</span>
               </label>
-              <div className="flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => handleForm2Change('tieneWeb', 'si')}
-                  className={`px-5 py-2 rounded-xl border text-[14px] font-nunito font-bold flex items-center gap-2.5 transition-all duration-150 cursor-pointer ${form2.tieneWeb === 'si'
-                      ? 'bg-[#48185A] border-[#48185A] text-white shadow-sm'
-                      : 'bg-white border-gray-200 text-[#303030] hover:border-[#48185A]/40 hover:bg-[#FAF5FC]'
-                    }`}
-                >
-                  <span
-                    className={`w-3 h-3 rounded-full border transition-colors flex-shrink-0 ${form2.tieneWeb === 'si'
-                        ? 'border-white bg-[#F97316]'
-                        : 'border-gray-400 bg-white'
-                      }`}
-                  />
-                  <span>Sí</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => handleForm2Change('tieneWeb', 'no')}
-                  className={`px-5 py-2 rounded-xl border text-[14px] font-nunito font-bold flex items-center gap-2.5 transition-all duration-150 cursor-pointer ${form2.tieneWeb === 'no'
-                      ? 'bg-[#48185A] border-[#48185A] text-white shadow-sm'
-                      : 'bg-white border-gray-200 text-[#303030] hover:border-[#48185A]/40 hover:bg-[#FAF5FC]'
-                    }`}
-                >
-                  <span
-                    className={`w-3 h-3 rounded-full border transition-colors flex-shrink-0 ${form2.tieneWeb === 'no'
-                        ? 'border-white bg-[#F97316]'
-                        : 'border-gray-400 bg-white'
-                      }`}
-                  />
-                  <span>No</span>
-                </button>
-              </div>
+              <input
+                type="text"
+                value={form2.nombre}
+                onKeyDown={handleNameKeyDown}
+                onChange={(e) => handleForm2Change('nombre', e.target.value)}
+                onBlur={() => handleBlur('nombre')}
+                placeholder="Ingresa tu nombre y apellido"
+                className={`w-full px-3.5 py-2.5 rounded-lg font-nunito text-[14px] md:text-[16px] bg-white border outline-none transition-colors text-[#303030] placeholder:text-[#94A3B8] placeholder:font-nunito placeholder:text-[14px] md:placeholder:text-[16px] ${showError('nombre')
+                    ? 'border-[#ff4d4f] shadow-[0_0_0_1px_#ff4d4f]'
+                    : 'border-[#d9d9d9] hover:border-[#b3b3b3] focus:border-[#009239]'
+                  }`}
+              />
+              {showError('nombre') && (
+                <p className="font-nunito text-xs text-[#ff4d4f] mt-1 font-normal">{errors2.nombre}</p>
+              )}
             </div>
 
-            {/* 4. Página web * y 5. Plataforma de ecommerce * (Solo se despliegan si tieneWeb === 'si') */}
-            {form2.tieneWeb === 'si' && (
-              <>
-                <div>
-                  <label className="block font-nunito text-[14px] font-semibold text-[#303030] mb-1.5">
-                    Página web <span className="text-[#ff4d4f]">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    value={form2.paginaWeb}
-                    onChange={(e) => handleForm2Change('paginaWeb', e.target.value)}
-                    onBlur={() => handleBlur('paginaWeb')}
-                    placeholder="www.ejemplo.cl"
-                    className={`w-full px-3.5 py-2.5 rounded-lg font-nunito text-[14px] md:text-[16px] bg-white border outline-none transition-colors text-[#303030] placeholder:text-[#94A3B8] placeholder:font-nunito placeholder:text-[14px] md:placeholder:text-[16px] ${showError('paginaWeb')
-                        ? 'border-[#ff4d4f] shadow-[0_0_0_1px_#ff4d4f]'
-                        : 'border-[#d9d9d9] hover:border-[#b3b3b3] focus:border-[#009239]'
-                      }`}
-                  />
-                  {showError('paginaWeb') && (
-                    <p className="font-nunito text-xs text-[#ff4d4f] mt-1 font-normal">{errors2.paginaWeb}</p>
-                  )}
-                </div>
-
-                <div>
-                  <label className="block font-nunito text-[14px] font-semibold text-[#303030] mb-1.5">
-                    Plataforma de ecommerce <span className="text-[#ff4d4f]">*</span>
-                  </label>
-                  <CustomDropdown
-                    value={form2.plataforma}
-                    onChange={(val) => {
-                      handleForm2Change('plataforma', val);
-                      if (val !== 'Otra') {
-                        handleForm2Change('otraPlataforma', '');
-                      }
-                    }}
-                    onBlur={() => handleBlur('plataforma')}
-                    options={ECOMMERCE_PLATFORMS}
-                    placeholder="Selecciona tu plataforma"
-                    hasError={Boolean(showError('plataforma'))}
-                  />
-                  {showError('plataforma') && (
-                    <p className="font-nunito text-xs text-[#ff4d4f] mt-1 font-normal">{errors2.plataforma}</p>
-                  )}
-
-                  {/* Si selecciona "Otra", aparece abajo el input para especificar la plataforma */}
-                  {form2.plataforma === 'Otra' && (
-                    <div className="mt-3.5 animate-fadeIn">
-                      <label className="block font-nunito text-[14px] font-semibold text-[#303030] mb-1.5">
-                        Tu plataforma <span className="text-[#ff4d4f]">*</span>
-                      </label>
-                      <input
-                        type="text"
-                        value={form2.otraPlataforma}
-                        onChange={(e) => handleForm2Change('otraPlataforma', e.target.value)}
-                        onBlur={() => handleBlur('otraPlataforma')}
-                        placeholder="Nombre de tu plataforma"
-                        className={`w-full px-3.5 py-2.5 rounded-lg font-nunito text-[14px] md:text-[16px] bg-white border outline-none transition-colors text-[#303030] placeholder:text-[#94A3B8] placeholder:font-nunito placeholder:text-[14px] md:placeholder:text-[16px] ${showError('otraPlataforma')
-                            ? 'border-[#ff4d4f] shadow-[0_0_0_1px_#ff4d4f]'
-                            : 'border-[#d9d9d9] hover:border-[#b3b3b3] focus:border-[#009239]'
-                          }`}
-                      />
-                      {showError('otraPlataforma') && (
-                        <p className="font-nunito text-xs text-[#ff4d4f] mt-1 font-normal">{errors2.otraPlataforma}</p>
-                      )}
-                    </div>
-                  )}
-                </div>
-              </>
-            )}
-
-            {/* 5. Correo * */}
+            {/* 3. Correo * */}
             <div>
               <label className="block font-nunito text-[14px] font-semibold text-[#303030] mb-1.5">
                 Correo <span className="text-[#ff4d4f]">*</span>
@@ -870,7 +712,7 @@ export default function SoyStarkenForm({ optionType = 'benefits', onSubmitted })
               )}
             </div>
 
-            {/* 6. Celular * */}
+            {/* 4. Celular * */}
             <div>
               <label className="block font-nunito text-[14px] font-semibold text-[#303030] mb-1.5">
                 Celular <span className="text-[#ff4d4f]">*</span>
@@ -895,7 +737,7 @@ export default function SoyStarkenForm({ optionType = 'benefits', onSubmitted })
               )}
             </div>
 
-            {/* 7. Privacidad y comunicaciones */}
+            {/* 5. Privacidad y comunicaciones */}
             <PrivacyAndCommsSection
               terminos={form2.terminos}
               comunicaciones={form2.comunicaciones}
