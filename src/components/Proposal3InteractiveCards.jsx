@@ -317,7 +317,7 @@ export default function Proposal3InteractiveCards() {
           {/* Cabecera / Área superior de la tarjeta */}
           <div>
             {/* Título de la tarjeta centrado */}
-            <div className="text-center mb-1">
+            <div className="text-center mb-2.5">
               <h2
                 className="font-din text-[18px] text-card-title-18 text-balance font-bold text-[#303030] leading-snug"
                 style={{ fontSize: '18px' }}
@@ -326,23 +326,23 @@ export default function Proposal3InteractiveCards() {
               </h2>
             </div>
 
-            {/* Subtítulo Categorías visible siempre (contraída y expandida) */}
-            <p className="font-nunito text-[13px] text-[#505050] font-medium text-center mb-1.5" style={{ color: '#505050' }}>
-              Categorías para tu negocio
-            </p>
-
-            {/* Categorías en texto limpio (sin contorno para no parecer botones) */}
-            <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 mb-2 select-none">
-              {['Colina', 'Montaña', 'Cordillera'].map((cat, idx, arr) => (
-                <React.Fragment key={cat}>
-                  <span className="text-[#48185A] font-nunito text-[13px] font-bold tracking-wide">
-                    {cat}
-                  </span>
-                  {idx < arr.length - 1 && (
-                    <span aria-hidden="true" className="text-[#48185A]/35 font-bold">·</span>
-                  )}
-                </React.Fragment>
-              ))}
+            {/* Bloque agrupado: Subtítulo + Categorías */}
+            <div className="flex flex-col items-center gap-0.5 mb-2 select-none">
+              <p className="font-nunito text-[13px] text-[#505050] font-medium text-center leading-tight" style={{ color: '#505050' }}>
+                Categorías para tu negocio
+              </p>
+              <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5">
+                {['Colina', 'Montaña', 'Cordillera'].map((cat, idx, arr) => (
+                  <React.Fragment key={cat}>
+                    <span className="text-[#48185A] font-nunito text-[13px] font-bold tracking-wide">
+                      {cat}
+                    </span>
+                    {idx < arr.length - 1 && (
+                      <span aria-hidden="true" className="text-[#48185A]/35 font-bold">·</span>
+                    )}
+                  </React.Fragment>
+                ))}
+              </div>
             </div>
 
             {/* Botón principal CTA en card contraída */}
@@ -462,7 +462,7 @@ export default function Proposal3InteractiveCards() {
           {/* Cabecera / Área superior de la tarjeta */}
           <div>
             {/* Título de la tarjeta centrado */}
-            <div className="text-center mb-1">
+            <div className="text-center mb-2.5">
               <h2
                 className="font-din text-[18px] text-card-title-18 font-bold text-[#303030] leading-snug"
                 style={{ fontSize: '18px' }}
@@ -471,23 +471,23 @@ export default function Proposal3InteractiveCards() {
               </h2>
             </div>
 
-            {/* Subtítulo Plataformas disponible siempre (contraída y expandida) */}
-            <p className="font-nunito text-[13px] text-[#505050] font-medium text-center mb-1.5" style={{ color: '#505050' }}>
-              Soluciones especializadas para ti, ¡conversemos!
-            </p>
-
-            {/* Plataformas en texto limpio (sin contorno para no parecer botones) */}
-            <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 mb-2 w-full select-none">
-              {['Shopify', 'Magento', 'PrestaShop', 'WooCommerce'].map((p, idx, arr) => (
-                <React.Fragment key={p}>
-                  <span className="whitespace-nowrap text-[#48185A] font-nunito text-[13px] font-bold tracking-wide">
-                    {p}
-                  </span>
-                  {idx < arr.length - 1 && (
-                    <span aria-hidden="true" className="text-[#48185A]/35 font-bold">·</span>
-                  )}
-                </React.Fragment>
-              ))}
+            {/* Bloque agrupado: Subtítulo + Plataformas */}
+            <div className="flex flex-col items-center gap-0.5 mb-2 w-full select-none">
+              <p className="font-nunito text-[13px] text-[#505050] font-medium text-center leading-tight" style={{ color: '#505050' }}>
+                Soluciones especializadas para ti, ¡conversemos!
+              </p>
+              <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 w-full">
+                {['Shopify', 'Magento', 'PrestaShop', 'WooCommerce'].map((p, idx, arr) => (
+                  <React.Fragment key={p}>
+                    <span className="whitespace-nowrap text-[#48185A] font-nunito text-[13px] font-bold tracking-wide">
+                      {p}
+                    </span>
+                    {idx < arr.length - 1 && (
+                      <span aria-hidden="true" className="text-[#48185A]/35 font-bold">·</span>
+                    )}
+                  </React.Fragment>
+                ))}
+              </div>
             </div>
 
             {/* Botón principal CTA en card contraída */}
@@ -634,25 +634,27 @@ export default function Proposal3InteractiveCards() {
                     {/* Sección 1 (Izquierda): Título, Subtítulo y Categorías */}
                     <div className="md:col-span-6 flex flex-col items-center md:items-start text-center md:text-left">
                       <h4
-                        className="font-din text-[24px] text-card-title-desktop-24 text-balance font-bold text-[#303030] mb-1 leading-snug"
+                        className="font-din text-[24px] text-card-title-desktop-24 text-balance font-bold text-[#303030] mb-3 leading-snug"
                         style={{ fontSize: '24px' }}
                       >
                         Únete al programa de beneficios para emprendedores
                       </h4>
-                      <p className="font-nunito text-[14px] text-[#505050] font-medium mb-1.5" style={{ color: '#505050' }}>
-                        Categorías para tu negocio
-                      </p>
-                      <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-2.5 gap-y-1 select-none">
-                        {['Colina', 'Montaña', 'Cordillera'].map((cat, idx, arr) => (
-                          <React.Fragment key={cat}>
-                            <span className="text-[#48185A] font-nunito text-[14px] font-bold tracking-wide whitespace-nowrap">
-                              {cat}
-                            </span>
-                            {idx < arr.length - 1 && (
-                              <span aria-hidden="true" className="text-[#48185A]/35 font-bold">·</span>
-                            )}
-                          </React.Fragment>
-                        ))}
+                      <div className="flex flex-col items-center md:items-start gap-0.5 select-none">
+                        <p className="font-nunito text-[13.5px] text-[#505050] font-medium leading-tight" style={{ color: '#505050' }}>
+                          Categorías para tu negocio
+                        </p>
+                        <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-2.5 gap-y-0.5">
+                          {['Colina', 'Montaña', 'Cordillera'].map((cat, idx, arr) => (
+                            <React.Fragment key={cat}>
+                              <span className="text-[#48185A] font-nunito text-[14px] font-bold tracking-wide whitespace-nowrap">
+                                {cat}
+                              </span>
+                              {idx < arr.length - 1 && (
+                                <span aria-hidden="true" className="text-[#48185A]/35 font-bold">·</span>
+                              )}
+                            </React.Fragment>
+                          ))}
+                        </div>
                       </div>
                     </div>
 
@@ -687,7 +689,7 @@ export default function Proposal3InteractiveCards() {
               {/* SECCIÓN 1: TÍTULO + BAJADA + METADATOS (Estructura alineada entre ambas cards) */}
               <div className="flex flex-col items-center pb-6 mb-7 border-b border-gray-100">
                 {/* Slot de título con altura mínima compartida para alinear ambas cards */}
-                <div className="min-h-[62px] flex items-center justify-center mb-2">
+                <div className="min-h-[60px] flex items-center justify-center mb-3.5">
                   <h2
                     className="font-din text-[24px] text-card-title-desktop-24 text-balance font-bold text-[#303030] text-center leading-snug"
                     style={{ fontSize: '24px' }}
@@ -696,23 +698,23 @@ export default function Proposal3InteractiveCards() {
                   </h2>
                 </div>
 
-                {/* Subtítulo Categorías */}
-                <p className="font-nunito text-[14px] text-[#505050] font-medium text-center mb-2.5 leading-snug" style={{ color: '#505050' }}>
-                  Categorías para tu negocio
-                </p>
-
-                {/* Categorías en texto limpio (sin contorno para no parecer botones) */}
-                <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 min-h-[24px] w-full select-none">
-                  {['Colina', 'Montaña', 'Cordillera'].map((cat, idx, arr) => (
-                    <React.Fragment key={cat}>
-                      <span className="text-[#48185A] font-nunito text-[14px] font-bold tracking-wide whitespace-nowrap">
-                        {cat}
-                      </span>
-                      {idx < arr.length - 1 && (
-                        <span aria-hidden="true" className="text-[#48185A]/35 font-bold">·</span>
-                      )}
-                    </React.Fragment>
-                  ))}
+                {/* Bloque agrupado por proximidad: Subtítulo + Categorías */}
+                <div className="flex flex-col items-center gap-0.5 w-full select-none">
+                  <p className="font-nunito text-[13.5px] text-[#505050] font-medium text-center leading-tight" style={{ color: '#505050' }}>
+                    Categorías para tu negocio
+                  </p>
+                  <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-0.5 w-full">
+                    {['Colina', 'Montaña', 'Cordillera'].map((cat, idx, arr) => (
+                      <React.Fragment key={cat}>
+                        <span className="text-[#48185A] font-nunito text-[14px] font-bold tracking-wide whitespace-nowrap">
+                          {cat}
+                        </span>
+                        {idx < arr.length - 1 && (
+                          <span aria-hidden="true" className="text-[#48185A]/35 font-bold">·</span>
+                        )}
+                      </React.Fragment>
+                    ))}
+                  </div>
                 </div>
               </div>
 
@@ -793,25 +795,27 @@ export default function Proposal3InteractiveCards() {
                     {/* Sección 1 (Izquierda): Título, Subtítulo y Plataformas */}
                     <div className="md:col-span-6 flex flex-col items-center md:items-start text-center md:text-left">
                       <h4
-                        className="font-din text-[24px] text-card-title-desktop-24 font-bold text-[#303030] mb-1 leading-snug"
+                        className="font-din text-[24px] text-card-title-desktop-24 font-bold text-[#303030] mb-3 leading-snug"
                         style={{ fontSize: '24px' }}
                       >
                         Integra tu tienda ecommerce
                       </h4>
-                      <p className="font-nunito text-[14px] text-[#505050] font-medium mb-1.5" style={{ color: '#505050' }}>
-                        Soluciones especializadas para ti, ¡conversemos!
-                      </p>
-                      <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-2.5 gap-y-1 select-none">
-                        {['Shopify', 'Magento', 'PrestaShop', 'WooCommerce'].map((p, idx, arr) => (
-                          <React.Fragment key={p}>
-                            <span className="whitespace-nowrap text-[#48185A] font-nunito text-[14px] font-bold tracking-wide">
-                              {p}
-                            </span>
-                            {idx < arr.length - 1 && (
-                              <span aria-hidden="true" className="text-[#48185A]/35 font-bold">·</span>
-                            )}
-                          </React.Fragment>
-                        ))}
+                      <div className="flex flex-col items-center md:items-start gap-0.5 select-none">
+                        <p className="font-nunito text-[13.5px] text-[#505050] font-medium leading-tight" style={{ color: '#505050' }}>
+                          Soluciones especializadas para ti, ¡conversemos!
+                        </p>
+                        <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-2.5 gap-y-0.5">
+                          {['Shopify', 'Magento', 'PrestaShop', 'WooCommerce'].map((p, idx, arr) => (
+                            <React.Fragment key={p}>
+                              <span className="whitespace-nowrap text-[#48185A] font-nunito text-[14px] font-bold tracking-wide">
+                                {p}
+                              </span>
+                              {idx < arr.length - 1 && (
+                                <span aria-hidden="true" className="text-[#48185A]/35 font-bold">·</span>
+                              )}
+                            </React.Fragment>
+                          ))}
+                        </div>
                       </div>
                     </div>
 
@@ -846,7 +850,7 @@ export default function Proposal3InteractiveCards() {
               {/* SECCIÓN 1: TÍTULO + BAJADA + METADATOS (Estructura alineada entre ambas cards) */}
               <div className="flex flex-col items-center pb-6 mb-7 border-b border-gray-100">
                 {/* Slot de título con altura mínima compartida para alinear ambas cards */}
-                <div className="min-h-[62px] flex items-center justify-center mb-2">
+                <div className="min-h-[60px] flex items-center justify-center mb-3.5">
                   <h2
                     className="font-din text-[24px] text-card-title-desktop-24 text-balance font-bold text-[#303030] text-center leading-snug"
                     style={{ fontSize: '24px' }}
@@ -855,23 +859,23 @@ export default function Proposal3InteractiveCards() {
                   </h2>
                 </div>
 
-                {/* Subtítulo Plataformas disponibles */}
-                <p className="font-nunito text-[14px] text-[#505050] font-medium text-center mb-2.5 leading-snug" style={{ color: '#505050' }}>
-                  Soluciones especializadas para ti, ¡conversemos!
-                </p>
-
-                {/* Plataformas en texto limpio (sin contorno para no parecer botones) */}
-                <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 min-h-[24px] w-full select-none">
-                  {['Shopify', 'Magento', 'PrestaShop', 'WooCommerce'].map((p, idx, arr) => (
-                    <React.Fragment key={p}>
-                      <span className="whitespace-nowrap text-[#48185A] font-nunito text-[14px] font-bold tracking-wide">
-                        {p}
-                      </span>
-                      {idx < arr.length - 1 && (
-                        <span aria-hidden="true" className="text-[#48185A]/35 font-bold">·</span>
-                      )}
-                    </React.Fragment>
-                  ))}
+                {/* Bloque agrupado por proximidad: Subtítulo + Plataformas */}
+                <div className="flex flex-col items-center gap-0.5 w-full select-none">
+                  <p className="font-nunito text-[13.5px] text-[#505050] font-medium text-center leading-tight" style={{ color: '#505050' }}>
+                    Soluciones especializadas para ti, ¡conversemos!
+                  </p>
+                  <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-0.5 w-full">
+                    {['Shopify', 'Magento', 'PrestaShop', 'WooCommerce'].map((p, idx, arr) => (
+                      <React.Fragment key={p}>
+                        <span className="whitespace-nowrap text-[#48185A] font-nunito text-[14px] font-bold tracking-wide">
+                          {p}
+                        </span>
+                        {idx < arr.length - 1 && (
+                          <span aria-hidden="true" className="text-[#48185A]/35 font-bold">·</span>
+                        )}
+                      </React.Fragment>
+                    ))}
+                  </div>
                 </div>
               </div>
 
