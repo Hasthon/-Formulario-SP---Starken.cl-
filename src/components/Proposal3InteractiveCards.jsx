@@ -852,10 +852,11 @@ export default function Proposal3InteractiveCards() {
                 {/* Slot de título con altura mínima compartida para alinear ambas cards */}
                 <div className="min-h-[60px] flex items-center justify-center mb-3.5">
                   <h2
-                    className="font-din text-[24px] text-card-title-desktop-24 text-balance font-bold text-[#303030] text-center leading-snug"
+                    className="font-din text-[24px] text-card-title-desktop-24 font-bold text-[#303030] text-center leading-snug"
                     style={{ fontSize: '24px' }}
                   >
-                    Integra tu tienda ecommerce
+                    Integra tu tienda <br />
+                    ecommerce
                   </h2>
                 </div>
 
