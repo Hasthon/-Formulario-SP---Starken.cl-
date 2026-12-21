@@ -279,10 +279,10 @@ export default function SoyStarkenForm({ optionType = 'benefits', onSubmitted })
 
   // Option 1 state (Solo Beneficios)
   const [form1, setForm1] = useState({
+    rut: '',
     nombre: '',
     correo: '',
     celular: '',
-    direccion: '',
     comuna: '',
     terminos: false,
     comunicaciones: false
@@ -329,7 +329,9 @@ export default function SoyStarkenForm({ optionType = 'benefits', onSubmitted })
   // Form 1 Handlers
   const handleForm1Change = (field, val) => {
     let finalVal = val;
-    if (field === 'nombre') {
+    if (field === 'rut') {
+      finalVal = formatRut(val);
+    } else if (field === 'nombre') {
       // No se permiten números en el campo nombre
       finalVal = val.replace(/[0-9]/g, '');
     } else if (field === 'celular') {
@@ -358,6 +360,12 @@ export default function SoyStarkenForm({ optionType = 'benefits', onSubmitted })
 
   // Validations for Option 1 (Solo Beneficios)
   const errors1 = {};
+  if (!form1.rut.trim()) {
+    errors1.rut = 'Ingrese un RUT válido.';
+  } else if (!validateRut(form1.rut)) {
+    errors1.rut = 'RUT inválido. Ejemplo: 12345678-9';
+  }
+
   const cleanNombre1 = form1.nombre.trim();
   if (!cleanNombre1) {
     errors1.nombre = 'Ingrese un nombre válido.';
@@ -377,10 +385,6 @@ export default function SoyStarkenForm({ optionType = 'benefits', onSubmitted })
     errors1.celular = 'Ingrese un número de teléfono válido.';
   } else if (digits1.length < 8) {
     errors1.celular = 'Ingrese un número de teléfono válido.';
-  }
-
-  if (!form1.direccion.trim()) {
-    errors1.direccion = 'Ingrese una dirección.';
   }
 
   if (!form1.comuna) {
@@ -458,10 +462,10 @@ export default function SoyStarkenForm({ optionType = 'benefits', onSubmitted })
       setTouched(touchedFields);
     } else {
       setTouched({
+        rut: true,
         nombre: true,
         correo: true,
         celular: true,
-        direccion: true,
         comuna: true,
         terminos: true
       });
@@ -477,10 +481,10 @@ export default function SoyStarkenForm({ optionType = 'benefits', onSubmitted })
 
   const handleReset = () => {
     setForm1({
+      rut: '',
       nombre: '',
       correo: '',
       celular: '',
-      direccion: '',
       comuna: '',
       terminos: false,
       comunicaciones: false
@@ -550,7 +554,29 @@ export default function SoyStarkenForm({ optionType = 'benefits', onSubmitted })
       {!isApi && (
         <div className="flex flex-col justify-between min-h-[390px]">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-3.5">
-            {/* 1. Nombre y apellido */}
+            {/* 1. Rut */}
+            <div>
+              <label className="block font-nunito text-[14px] font-semibold text-[#303030] mb-1.5">
+                Rut <span className="text-[#ff4d4f]">*</span>
+              </label>
+              <input
+                type="text"
+                maxLength={12}
+                value={form1.rut}
+                onChange={(e) => handleForm1Change('rut', e.target.value)}
+                onBlur={() => handleBlur('rut')}
+                placeholder="12345678-9"
+                className={`w-full px-3.5 py-2.5 rounded-lg font-nunito text-[14px] md:text-[16px] bg-white border outline-none transition-colors text-[#303030] placeholder:text-[#94A3B8] placeholder:font-nunito placeholder:text-[14px] md:placeholder:text-[16px] ${showError('rut')
+                    ? 'border-[#ff4d4f] shadow-[0_0_0_1px_#ff4d4f]'
+                    : 'border-[#d9d9d9] hover:border-[#b3b3b3] focus:border-[#009239]'
+                  }`}
+              />
+              {showError('rut') && (
+                <p className="font-nunito text-xs text-[#ff4d4f] mt-1 font-normal">{errors1.rut}</p>
+              )}
+            </div>
+
+            {/* 2. Nombre y apellido */}
             <div>
               <label className="block font-nunito text-[14px] font-semibold text-[#303030] mb-1.5">
                 Nombre y apellido <span className="text-[#ff4d4f]">*</span>
@@ -572,7 +598,7 @@ export default function SoyStarkenForm({ optionType = 'benefits', onSubmitted })
               )}
             </div>
 
-            {/* 2. Correo */}
+            {/* 3. Correo */}
             <div>
               <label className="block font-nunito text-[14px] font-semibold text-[#303030] mb-1.5">
                 Correo <span className="text-[#ff4d4f]">*</span>
@@ -593,7 +619,7 @@ export default function SoyStarkenForm({ optionType = 'benefits', onSubmitted })
               )}
             </div>
 
-            {/* 3. Celular */}
+            {/* 4. Celular */}
             <div>
               <label className="block font-nunito text-[14px] font-semibold text-[#303030] mb-1.5">
                 Celular <span className="text-[#ff4d4f]">*</span>
@@ -615,27 +641,6 @@ export default function SoyStarkenForm({ optionType = 'benefits', onSubmitted })
               />
               {showError('celular') && (
                 <p className="font-nunito text-xs text-[#ff4d4f] mt-1 font-normal">{errors1.celular}</p>
-              )}
-            </div>
-
-            {/* 4. Dirección de tu negocio */}
-            <div>
-              <label className="block font-nunito text-[14px] font-semibold text-[#303030] mb-1.5">
-                Dirección de tu negocio <span className="text-[#ff4d4f]">*</span>
-              </label>
-              <input
-                type="text"
-                value={form1.direccion}
-                onChange={(e) => handleForm1Change('direccion', e.target.value)}
-                onBlur={() => handleBlur('direccion')}
-                placeholder="Dirección del negocio"
-                className={`w-full px-3.5 py-2.5 rounded-lg font-nunito text-[14px] md:text-[16px] bg-white border outline-none transition-colors text-[#303030] placeholder:text-[#94A3B8] placeholder:font-nunito placeholder:text-[14px] md:placeholder:text-[16px] ${showError('direccion')
-                    ? 'border-[#ff4d4f] shadow-[0_0_0_1px_#ff4d4f]'
-                    : 'border-[#d9d9d9] hover:border-[#b3b3b3] focus:border-[#009239]'
-                  }`}
-              />
-              {showError('direccion') && (
-                <p className="font-nunito text-xs text-[#ff4d4f] mt-1 font-normal">{errors1.direccion}</p>
               )}
             </div>
 
