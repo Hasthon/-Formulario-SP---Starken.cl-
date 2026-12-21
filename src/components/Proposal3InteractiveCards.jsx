@@ -572,7 +572,7 @@ export default function Proposal3InteractiveCards() {
                         Formulario de integración ecommerce
                       </h3>
                       <p className="font-nunito text-[13px] text-[#505050] mt-1" style={{ color: '#505050' }}>
-                        Completa los datos de tu empresa y plataforma web.
+                        Completa los datos de tu empresa
                       </p>
                     </div>
                     <SoyStarkenForm optionType="api" />
@@ -800,7 +800,7 @@ export default function Proposal3InteractiveCards() {
                     Formulario de integración ecommerce
                   </h3>
                   <p className="font-nunito text-[16px] text-[#505050] mt-1" style={{ color: '#505050' }}>
-                    Completa los datos de tu empresa y plataforma web.
+                    Completa los datos de tu empresa
                   </p>
                 </div>
                 <SoyStarkenForm optionType="api" />
