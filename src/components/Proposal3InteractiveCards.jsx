@@ -480,7 +480,7 @@ export default function Proposal3InteractiveCards() {
                 className="font-din text-[18px] text-card-title-18 font-bold text-[#303030] leading-snug"
                 style={{ fontSize: '18px' }}
               >
-                Precios especiales por volumen
+                Integra tu tienda ecommerce
               </h2>
             </div>
 
@@ -825,7 +825,7 @@ export default function Proposal3InteractiveCards() {
                         className="font-din text-[24px] text-card-title-desktop-24 font-bold text-[#303030] mb-1 leading-snug"
                         style={{ fontSize: '24px' }}
                       >
-                        Precios especiales por volumen
+                        Integra tu tienda ecommerce
                       </h4>
                       <p className="font-nunito text-[14px] text-[#505050] font-medium mb-1.5" style={{ color: '#505050' }}>
                         Plataformas disponibles
@@ -887,7 +887,7 @@ export default function Proposal3InteractiveCards() {
                   className="font-din text-[24px] text-card-title-desktop-24 font-bold text-[#303030] text-center mb-1 leading-snug"
                   style={{ fontSize: '24px' }}
                 >
-                  Precios especiales por volumen
+                  Integra tu tienda ecommerce
                 </h2>
 
                 {/* Subtítulo Plataformas disponibles */}
