@@ -294,7 +294,7 @@ export default function Proposal3InteractiveCards() {
       {/* ============================================================== */}
       {/* 3. VERSIÓN MOBILE: TARJETAS VERTICALES COMPACTAS PLEGABLES */}
       {/* ============================================================== */}
-      <div className="block lg:hidden mb-2 space-y-[40px] pt-4 pb-2">
+      <div className="block lg:hidden mb-2 space-y-[36px] pt-1 pb-2">
         {/* ========================================== */}
         {/* TARJETA 1 MOBILE: UNIRME AL PROGRAMA */}
         {/* ========================================== */}
@@ -316,13 +316,6 @@ export default function Proposal3InteractiveCards() {
         >
           {/* Cabecera / Área superior de la tarjeta */}
           <div>
-            {/* Badge superior flotante */}
-            <div className="flex justify-center -mt-9 mb-3">
-              <span className="px-4 py-1 rounded-full border border-[#F97316] bg-white text-[#EA580C] font-nunito font-semibold text-[12px] tracking-wide select-none">
-                Unirme al programa
-              </span>
-            </div>
-
             {/* Título de la tarjeta centrado */}
             <div className="text-center mb-1">
               <h2
@@ -467,13 +460,6 @@ export default function Proposal3InteractiveCards() {
         >
           {/* Cabecera / Área superior de la tarjeta */}
           <div>
-            {/* Badge superior flotante */}
-            <div className="flex justify-center -mt-9 mb-3">
-              <span className="px-4 py-1 rounded-full border border-[#F97316] bg-white text-[#EA580C] font-nunito font-semibold text-[12px] tracking-wide select-none">
-                Conectar mi página web
-              </span>
-            </div>
-
             {/* Título de la tarjeta centrado */}
             <div className="text-center mb-1">
               <h2
@@ -606,7 +592,7 @@ export default function Proposal3InteractiveCards() {
       {/* ============================================================== */}
       <div
         ref={scrollTargetRef}
-        className={`hidden lg:flex lg:flex-row gap-8 lg:gap-7 justify-center transition-all duration-300 ease-in-out pt-6 ${selectedCard ? 'items-start' : 'items-stretch'
+        className={`hidden lg:flex lg:flex-row gap-8 lg:gap-7 justify-center transition-all duration-300 ease-in-out pt-2 ${selectedCard ? 'items-start' : 'items-stretch'
           }`}
       >
         {/* ============================================================== */}
@@ -626,13 +612,6 @@ export default function Proposal3InteractiveCards() {
             }
           }}
         >
-          {/* Badge superior flotante centrado exactamente sobre la línea superior de la card */}
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
-            <span className="whitespace-nowrap px-6 py-2 rounded-full border-2 border-[#F97316] bg-white text-[#EA580C] font-nunito font-bold text-[14px] shadow-sm tracking-wide select-none">
-              Unirme al programa
-            </span>
-          </div>
-
           {/* CASO A: SI ESTÁ SELECCIONADA -> FORMULARIO ARRIBA Y RESTO DE DETALLES ABAJO */}
           {selectedCard === 'benefits' ? (
             <div className="w-full animate-fadeIn">
@@ -783,13 +762,6 @@ export default function Proposal3InteractiveCards() {
             }
           }}
         >
-          {/* Badge superior flotante centrado exactamente sobre la línea superior de la card */}
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
-            <span className="whitespace-nowrap px-6 py-2 rounded-full border-2 border-[#F97316] bg-white text-[#EA580C] font-nunito font-bold text-[14px] shadow-sm tracking-wide select-none">
-              Conectar mi página web
-            </span>
-          </div>
-
           {/* CASO A: SI ESTÁ SELECCIONADA -> FORMULARIO ARRIBA Y RESTO DE DETALLES ABAJO */}
           {selectedCard === 'api' ? (
             <div className="w-full animate-fadeIn">
