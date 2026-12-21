@@ -264,30 +264,29 @@ export default function Proposal3InteractiveCards() {
         {/* Versión Mobile */}
         <div className="block lg:hidden">
           <h1
-            className="font-din whitespace-nowrap font-bold text-[#48185A] tracking-tight leading-tight mb-1"
+            className="font-din text-balance font-bold text-[#48185A] tracking-tight leading-tight mb-1"
             style={{ fontSize: '20px' }}
           >
-            Únete al programa de pyme de Starken
+            Somos Partner el programa para pymes de Starken
           </h1>
           <p
             className="font-nunito text-base text-[16px] text-bajada-16 font-semibold text-[#505050] tracking-wide"
             style={{ fontSize: '16px', color: '#505050' }}
           >
-            y haz crecer tu negocio.
+            y haz crecer tu negocio
           </p>
         </div>
 
         {/* Versión Desktop */}
         <div className="hidden lg:block">
-          <h1 className="font-din text-[28px] text-main-title font-bold text-[#48185A] tracking-normal leading-tight mb-1.5">
-            Únete al programa de pymes y emprendedores <br />
-            <span className="inline-block">más grande de Chile</span>
+          <h1 className="font-din text-[28px] text-main-title text-balance font-bold text-[#48185A] tracking-normal leading-tight mb-1.5">
+            Somos Partner el programa para pymes de Starken
           </h1>
           <p
             className="font-nunito text-base text-[16px] text-bajada-16 font-semibold text-[#505050] tracking-wide"
             style={{ fontSize: '16px', color: '#505050' }}
           >
-            y comienza a enviar tus pedidos con Starken
+            y haz crecer tu negocio
           </p>
         </div>
       </div>
