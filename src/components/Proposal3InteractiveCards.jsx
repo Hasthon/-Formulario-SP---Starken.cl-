@@ -683,24 +683,26 @@ export default function Proposal3InteractiveCards() {
             </div>
           ) : (
             /* CASO B: SI NO ESTÁ SELECCIONADA -> MUESTRA DETALLES Y BOTÓN DE SELECCIÓN */
-            <>
-              {/* SECCIÓN 1: TÍTULO + BAJADA + BADGES */}
-              <div className="flex flex-col items-center mb-7 sm:mb-8 lg:mb-10">
-                {/* Título de la tarjeta */}
-                <h2
-                  className="font-din text-[24px] text-card-title-desktop-24 text-balance font-bold text-[#303030] text-center mb-1 leading-snug"
-                  style={{ fontSize: '24px' }}
-                >
-                  Únete al programa de beneficios para emprendedores
-                </h2>
+            <div className="flex flex-col flex-1 h-full">
+              {/* SECCIÓN 1: TÍTULO + BAJADA + METADATOS (Estructura alineada entre ambas cards) */}
+              <div className="flex flex-col items-center pb-6 mb-7 border-b border-gray-100">
+                {/* Slot de título con altura mínima compartida para alinear ambas cards */}
+                <div className="min-h-[62px] flex items-center justify-center mb-2">
+                  <h2
+                    className="font-din text-[24px] text-card-title-desktop-24 text-balance font-bold text-[#303030] text-center leading-snug"
+                    style={{ fontSize: '24px' }}
+                  >
+                    Únete al programa de beneficios para emprendedores
+                  </h2>
+                </div>
 
                 {/* Subtítulo Categorías */}
-                <p className="font-nunito text-[14px] text-[#505050] font-medium text-center mb-1.5" style={{ color: '#505050' }}>
+                <p className="font-nunito text-[14px] text-[#505050] font-medium text-center mb-2.5 leading-snug" style={{ color: '#505050' }}>
                   Categorías para tu negocio
                 </p>
 
                 {/* Categorías en texto limpio (sin contorno para no parecer botones) */}
-                <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 pt-1 min-h-[36px] w-full select-none">
+                <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 min-h-[24px] w-full select-none">
                   {['Colina', 'Montaña', 'Cordillera'].map((cat, idx, arr) => (
                     <React.Fragment key={cat}>
                       <span className="text-[#48185A] font-nunito text-[14px] font-bold tracking-wide whitespace-nowrap">
@@ -714,8 +716,8 @@ export default function Proposal3InteractiveCards() {
                 </div>
               </div>
 
-              {/* SECCIÓN 2: LISTA DE BENEFICIOS PUNTEADOS */}
-              <ul className="space-y-3.5 lg:space-y-4 mb-7 sm:mb-8 lg:mb-10">
+              {/* SECCIÓN 2: LISTA DE BENEFICIOS PUNTEADOS (ocupa espacio flexible para alinear botones abajo) */}
+              <ul className="space-y-3.5 lg:space-y-4 flex-1">
                 <li className="flex items-start gap-3 font-nunito text-[16px] text-[#303030] font-medium leading-relaxed">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#F97316] flex-shrink-0 mt-2" />
                   <span>Alianza y beneficios</span>
@@ -734,8 +736,8 @@ export default function Proposal3InteractiveCards() {
                 </li>
               </ul>
 
-              {/* SECCIÓN 3: BOTÓN DE ACCIÓN */}
-              <div>
+              {/* SECCIÓN 3: BOTÓN DE ACCIÓN (anclado a la misma línea base en ambas cards) */}
+              <div className="mt-auto pt-8">
                 <button
                   type="button"
                   onClick={(e) => {
@@ -747,7 +749,7 @@ export default function Proposal3InteractiveCards() {
                   Unirme al programa
                 </button>
               </div>
-            </>
+            </div>
           )}
         </div>
 
@@ -840,24 +842,26 @@ export default function Proposal3InteractiveCards() {
             </div>
           ) : (
             /* CASO B: SI NO ESTÁ SELECCIONADA -> MUESTRA DETALLES Y BOTÓN DE SELECCIÓN */
-            <>
-              {/* SECCIÓN 1: TÍTULO + BAJADA + BADGES */}
-              <div className="flex flex-col items-center mb-7 sm:mb-8 lg:mb-10">
-                {/* Título de la tarjeta */}
-                <h2
-                  className="font-din text-[24px] text-card-title-desktop-24 font-bold text-[#303030] text-center mb-1 leading-snug"
-                  style={{ fontSize: '24px' }}
-                >
-                  Integra tu tienda ecommerce
-                </h2>
+            <div className="flex flex-col flex-1 h-full">
+              {/* SECCIÓN 1: TÍTULO + BAJADA + METADATOS (Estructura alineada entre ambas cards) */}
+              <div className="flex flex-col items-center pb-6 mb-7 border-b border-gray-100">
+                {/* Slot de título con altura mínima compartida para alinear ambas cards */}
+                <div className="min-h-[62px] flex items-center justify-center mb-2">
+                  <h2
+                    className="font-din text-[24px] text-card-title-desktop-24 text-balance font-bold text-[#303030] text-center leading-snug"
+                    style={{ fontSize: '24px' }}
+                  >
+                    Integra tu tienda ecommerce
+                  </h2>
+                </div>
 
                 {/* Subtítulo Plataformas disponibles */}
-                <p className="font-nunito text-[14px] text-[#505050] font-medium text-center mb-1.5" style={{ color: '#505050' }}>
+                <p className="font-nunito text-[14px] text-[#505050] font-medium text-center mb-2.5 leading-snug" style={{ color: '#505050' }}>
                   Soluciones especializadas para ti, ¡conversemos!
                 </p>
 
                 {/* Plataformas en texto limpio (sin contorno para no parecer botones) */}
-                <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 pt-1 min-h-[36px] w-full select-none">
+                <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 min-h-[24px] w-full select-none">
                   {['Shopify', 'Magento', 'PrestaShop', 'WooCommerce'].map((p, idx, arr) => (
                     <React.Fragment key={p}>
                       <span className="whitespace-nowrap text-[#48185A] font-nunito text-[14px] font-bold tracking-wide">
@@ -871,8 +875,8 @@ export default function Proposal3InteractiveCards() {
                 </div>
               </div>
 
-              {/* SECCIÓN 2: LISTA DE BENEFICIOS PUNTEADOS */}
-              <ul className="space-y-3.5 lg:space-y-4 mb-7 sm:mb-8 lg:mb-10">
+              {/* SECCIÓN 2: LISTA DE BENEFICIOS PUNTEADOS (ocupa espacio flexible para alinear botones abajo) */}
+              <ul className="space-y-3.5 lg:space-y-4 flex-1">
                 <li className="flex items-start gap-3 font-nunito text-[16px] text-[#303030] font-medium leading-relaxed">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#F97316] flex-shrink-0 mt-2" />
                   <span>Integración vía API o Plugin</span>
@@ -891,8 +895,8 @@ export default function Proposal3InteractiveCards() {
                 </li>
               </ul>
 
-              {/* SECCIÓN 3: BOTÓN DE ACCIÓN */}
-              <div>
+              {/* SECCIÓN 3: BOTÓN DE ACCIÓN (anclado a la misma línea base en ambas cards) */}
+              <div className="mt-auto pt-8">
                 <button
                   type="button"
                   onClick={(e) => {
@@ -904,7 +908,7 @@ export default function Proposal3InteractiveCards() {
                   Contactar con ejecutivo
                 </button>
               </div>
-            </>
+            </div>
           )}
         </div>
       </div>
