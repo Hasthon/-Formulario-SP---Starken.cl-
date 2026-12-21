@@ -490,29 +490,16 @@ export default function Proposal3InteractiveCards() {
             </p>
 
             {/* Chips de Plataformas visible siempre (contraída y expandida) */}
-            <div className="flex flex-col items-center gap-1.5 mb-2 w-full">
-              <div className="flex flex-nowrap items-center justify-center gap-1.5 max-w-full">
-                {['Shopify', 'Magento', 'Bsale*', 'Jumpseller*'].map((p) => (
-                  <span
-                    key={p}
-                    style={{ fontSize: '12px' }}
-                    className="whitespace-nowrap px-2.5 py-1 rounded-full border border-gray-200 bg-gray-50/80 text-[#48185A] font-nunito text-[12px] text-badge-12 font-semibold shadow-2xs"
-                  >
-                    {p}
-                  </span>
-                ))}
-              </div>
-              <div className="flex flex-nowrap items-center justify-center gap-1.5 max-w-full">
-                {['PrestaShop', 'WooCommerce', 'VTEX'].map((p) => (
-                  <span
-                    key={p}
-                    style={{ fontSize: '12px' }}
-                    className="whitespace-nowrap px-2.5 py-1 rounded-full border border-gray-200 bg-gray-50/80 text-[#48185A] font-nunito text-[12px] text-badge-12 font-semibold shadow-2xs"
-                  >
-                    {p}
-                  </span>
-                ))}
-              </div>
+            <div className="flex flex-wrap items-center justify-center gap-1.5 mb-2 w-full">
+              {['Shopify', 'Magento', 'PrestaShop', 'WooCommerce'].map((p) => (
+                <span
+                  key={p}
+                  style={{ fontSize: '12px' }}
+                  className="whitespace-nowrap px-2.5 py-1 rounded-full border border-gray-200 bg-gray-50/80 text-[#48185A] font-nunito text-[12px] text-badge-12 font-semibold shadow-2xs"
+                >
+                  {p}
+                </span>
+              ))}
             </div>
 
             {/* Botón principal CTA en card contraída */}
@@ -830,29 +817,15 @@ export default function Proposal3InteractiveCards() {
                       <p className="font-nunito text-[14px] text-[#505050] font-medium mb-1.5" style={{ color: '#505050' }}>
                         Soluciones especializadas para ti, ¡conversemos!
                       </p>
-                      <div className="flex flex-col items-center md:items-start gap-1.5 sm:gap-2">
-                        {/* Fila 1 */}
-                        <div className="flex flex-wrap items-center justify-center md:justify-start gap-1 sm:gap-1.5">
-                          {['Shopify', 'WooCommerce', 'Bsale*', 'Jumpseller*'].map((p) => (
-                            <span
-                              key={p}
-                              className="whitespace-nowrap px-2.5 py-1 rounded-full border border-gray-200 bg-white text-[#48185A] font-nunito text-[11.5px] sm:text-xs lg:text-[14px] text-badge-desktop-14 font-semibold shadow-2xs"
-                            >
-                              {p}
-                            </span>
-                          ))}
-                        </div>
-                        {/* Fila 2 */}
-                        <div className="flex flex-wrap items-center justify-center md:justify-start gap-1 sm:gap-1.5">
-                          {['PrestaShop', 'Magento', 'VTEX'].map((p) => (
-                            <span
-                              key={p}
-                              className="whitespace-nowrap px-2.5 py-1 rounded-full border border-gray-200 bg-white text-[#48185A] font-nunito text-[11.5px] sm:text-xs lg:text-[14px] text-badge-desktop-14 font-semibold shadow-2xs"
-                            >
-                              {p}
-                            </span>
-                          ))}
-                        </div>
+                      <div className="flex flex-wrap items-center justify-center md:justify-start gap-1.5 sm:gap-2">
+                        {['Shopify', 'Magento', 'PrestaShop', 'WooCommerce'].map((p) => (
+                          <span
+                            key={p}
+                            className="whitespace-nowrap px-3 py-1 rounded-full border border-gray-200 bg-white text-[#48185A] font-nunito text-[11.5px] sm:text-xs lg:text-[14px] text-badge-desktop-14 font-semibold shadow-2xs"
+                          >
+                            {p}
+                          </span>
+                        ))}
                       </div>
                     </div>
 
@@ -895,30 +868,16 @@ export default function Proposal3InteractiveCards() {
                   Soluciones especializadas para ti, ¡conversemos!
                 </p>
 
-                {/* Chips de Plataformas disponibles (En 2 filas horizontales en desktop) */}
-                <div className="flex flex-col items-center justify-start gap-1.5 pt-1 h-[70px] w-full">
-                  {/* Fila 1 */}
-                  <div className="flex items-center justify-center gap-1.5 sm:gap-2 max-w-full">
-                    {['Shopify', 'WooCommerce', 'Bsale*', 'Jumpseller*'].map((p) => (
-                      <span
-                        key={p}
-                        className="whitespace-nowrap px-2.5 sm:px-3 py-1 rounded-full border border-gray-200 bg-gray-50/80 text-[#48185A] font-nunito text-xs sm:text-[12px] lg:text-[14px] text-badge-desktop-14 font-semibold shadow-2xs"
-                      >
-                        {p}
-                      </span>
-                    ))}
-                  </div>
-                  {/* Fila 2 */}
-                  <div className="flex items-center justify-center gap-1.5 sm:gap-2 max-w-full">
-                    {['PrestaShop', 'Magento', 'VTEX'].map((p) => (
-                      <span
-                        key={p}
-                        className="whitespace-nowrap px-2.5 sm:px-3 py-1 rounded-full border border-gray-200 bg-gray-50/80 text-[#48185A] font-nunito text-xs sm:text-[12px] lg:text-[14px] text-badge-desktop-14 font-semibold shadow-2xs"
-                      >
-                        {p}
-                      </span>
-                    ))}
-                  </div>
+                {/* Chips de Plataformas disponibles */}
+                <div className="flex flex-wrap items-start content-start justify-center gap-1.5 sm:gap-2 pt-1 h-[70px] w-full">
+                  {['Shopify', 'Magento', 'PrestaShop', 'WooCommerce'].map((p) => (
+                    <span
+                      key={p}
+                      className="whitespace-nowrap px-2.5 sm:px-3 py-1 rounded-full border border-gray-200 bg-gray-50/80 text-[#48185A] font-nunito text-xs sm:text-[12px] lg:text-[14px] text-badge-desktop-14 font-semibold shadow-2xs"
+                    >
+                      {p}
+                    </span>
+                  ))}
                 </div>
               </div>
 
