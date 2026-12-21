@@ -561,7 +561,7 @@ export default function SoyStarkenForm({ optionType = 'benefits', onSubmitted })
                 value={form1.correo}
                 onChange={(e) => handleForm1Change('correo', e.target.value)}
                 onBlur={() => handleBlur('correo')}
-                placeholder="correo@correo.cl"
+                placeholder="ejemplo@correo.cl"
                 className={`w-full px-3.5 py-2.5 rounded-lg font-nunito text-[14px] md:text-[16px] bg-white border outline-none transition-colors text-[#303030] placeholder:text-[#94A3B8] placeholder:font-nunito placeholder:text-[14px] md:placeholder:text-[16px] ${showError('correo')
                     ? 'border-[#ff4d4f] shadow-[0_0_0_1px_#ff4d4f]'
                     : 'border-[#d9d9d9] hover:border-[#b3b3b3] focus:border-[#009239]'
@@ -701,7 +701,7 @@ export default function SoyStarkenForm({ optionType = 'benefits', onSubmitted })
                 value={form2.correo}
                 onChange={(e) => handleForm2Change('correo', e.target.value)}
                 onBlur={() => handleBlur('correo')}
-                placeholder="ejemplo@starken.cl"
+                placeholder="ejemplo@correo.cl"
                 className={`w-full px-3.5 py-2.5 rounded-lg font-nunito text-[14px] md:text-[16px] bg-white border outline-none transition-colors text-[#303030] placeholder:text-[#94A3B8] placeholder:font-nunito placeholder:text-[14px] md:placeholder:text-[16px] ${showError('correo')
                     ? 'border-[#ff4d4f] shadow-[0_0_0_1px_#ff4d4f]'
                     : 'border-[#d9d9d9] hover:border-[#b3b3b3] focus:border-[#009239]'
@@ -726,7 +726,7 @@ export default function SoyStarkenForm({ optionType = 'benefits', onSubmitted })
                 onKeyDown={handleNumericKeyDown}
                 onChange={(e) => handleForm2Change('celular', e.target.value)}
                 onBlur={() => handleBlur('celular')}
-                placeholder="912345678"
+                placeholder="Ingresa n° de teléfono"
                 className={`w-full px-3.5 py-2.5 rounded-lg font-nunito text-[14px] md:text-[16px] bg-white border outline-none transition-colors text-[#303030] placeholder:text-[#94A3B8] placeholder:font-nunito placeholder:text-[14px] md:placeholder:text-[16px] ${showError('celular')
                     ? 'border-[#ff4d4f] shadow-[0_0_0_1px_#ff4d4f]'
                     : 'border-[#d9d9d9] hover:border-[#b3b3b3] focus:border-[#009239]'
