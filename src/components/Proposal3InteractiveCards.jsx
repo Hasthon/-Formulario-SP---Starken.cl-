@@ -486,7 +486,7 @@ export default function Proposal3InteractiveCards() {
 
             {/* Subtítulo Plataformas disponible siempre (contraída y expandida) */}
             <p className="font-nunito text-[13px] text-[#505050] font-medium text-center mb-1.5" style={{ color: '#505050' }}>
-              Plataformas disponibles
+              Soluciones especializadas para ti, ¡conversemos!
             </p>
 
             {/* Chips de Plataformas visible siempre (contraída y expandida) */}
@@ -828,7 +828,7 @@ export default function Proposal3InteractiveCards() {
                         Integra tu tienda ecommerce
                       </h4>
                       <p className="font-nunito text-[14px] text-[#505050] font-medium mb-1.5" style={{ color: '#505050' }}>
-                        Plataformas disponibles
+                        Soluciones especializadas para ti, ¡conversemos!
                       </p>
                       <div className="flex flex-col items-center md:items-start gap-1.5 sm:gap-2">
                         {/* Fila 1 */}
@@ -892,7 +892,7 @@ export default function Proposal3InteractiveCards() {
 
                 {/* Subtítulo Plataformas disponibles */}
                 <p className="font-nunito text-[14px] text-[#505050] font-medium text-center mb-1.5" style={{ color: '#505050' }}>
-                  Plataformas disponibles
+                  Soluciones especializadas para ti, ¡conversemos!
                 </p>
 
                 {/* Chips de Plataformas disponibles (En 2 filas horizontales en desktop) */}
