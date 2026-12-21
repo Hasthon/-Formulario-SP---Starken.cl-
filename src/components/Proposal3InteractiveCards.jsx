@@ -335,7 +335,7 @@ export default function Proposal3InteractiveCards() {
 
             {/* Subtítulo Categorías visible siempre (contraída y expandida) */}
             <p className="font-nunito text-[13px] text-[#505050] font-medium text-center mb-1.5" style={{ color: '#505050' }}>
-              Categorias
+              Categorías para tu negocio
             </p>
 
             {/* Chips de Categorías visible siempre (contraída y expandida) */}
@@ -664,7 +664,7 @@ export default function Proposal3InteractiveCards() {
                         Únete al programa de beneficios para emprendedores
                       </h4>
                       <p className="font-nunito text-[14px] text-[#505050] font-medium mb-1.5" style={{ color: '#505050' }}>
-                        Categorias
+                        Categorías para tu negocio
                       </p>
                       <div className="flex flex-wrap items-center justify-center md:justify-start gap-2">
                         {['Colina', 'Montaña', 'Cordillera'].map((cat) => (
@@ -714,7 +714,7 @@ export default function Proposal3InteractiveCards() {
 
                 {/* Subtítulo Categorías */}
                 <p className="font-nunito text-[14px] text-[#505050] font-medium text-center mb-1.5" style={{ color: '#505050' }}>
-                  Categorias
+                  Categorías para tu negocio
                 </p>
 
                 {/* Chips de Categorías */}
