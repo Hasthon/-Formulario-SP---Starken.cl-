@@ -387,6 +387,10 @@ export default function Proposal3InteractiveCards() {
                     <span className="w-2.5 h-2.5 rounded-full bg-[#F97316] flex-shrink-0 mt-1" />
                     <span>Plan de difusión</span>
                   </li>
+                  <li className="flex items-start gap-3 font-nunito text-sm text-bullet-14 text-[#303030] font-medium leading-relaxed" style={{ fontSize: '14px' }}>
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#F97316] flex-shrink-0 mt-1" />
+                    <span>Descuentos en envíos</span>
+                  </li>
                 </ul>
 
                 {/* Botón de acción (solo visible cuando los beneficios están expandidos pero el formulario NO está abierto aún) */}
@@ -693,6 +697,10 @@ export default function Proposal3InteractiveCards() {
                           <span className="w-2.5 h-2.5 rounded-full bg-[#F97316] flex-shrink-0" />
                           <span>Plan de difusión</span>
                         </li>
+                        <li className="flex items-center gap-3 font-nunito text-[16px] text-[#303030] font-medium leading-relaxed">
+                          <span className="w-2.5 h-2.5 rounded-full bg-[#F97316] flex-shrink-0" />
+                          <span>Descuentos en envíos</span>
+                        </li>
                       </ul>
                     </div>
                   </div>
@@ -743,6 +751,10 @@ export default function Proposal3InteractiveCards() {
                 <li className="flex items-center gap-3 font-nunito text-[16px] text-[#303030] font-medium leading-relaxed">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#F97316] flex-shrink-0" />
                   <span>Plan de difusión</span>
+                </li>
+                <li className="flex items-center gap-3 font-nunito text-[16px] text-[#303030] font-medium leading-relaxed">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#F97316] flex-shrink-0" />
+                  <span>Descuentos en envíos</span>
                 </li>
               </ul>
 
