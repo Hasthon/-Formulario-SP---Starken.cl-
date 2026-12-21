@@ -310,8 +310,8 @@ export default function Proposal3InteractiveCards() {
             }
           }}
           className={`w-full bg-white rounded-3xl p-5 sm:p-6 border transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] relative select-none cursor-pointer pb-7 sm:pb-8 ${selectedCard === 'benefits'
-              ? 'border-2 border-[#48185A] shadow-xl ring-2 ring-[#48185A]/15 pb-7'
-              : 'border-gray-200/90 shadow-md hover:border-[#48185A]/40'
+            ? 'border-2 border-[#48185A] shadow-xl ring-2 ring-[#48185A]/15 pb-7'
+            : 'border-gray-200/90 shadow-md hover:border-[#48185A]/40'
             }`}
         >
           {/* Cabecera / Área superior de la tarjeta */}
@@ -326,10 +326,10 @@ export default function Proposal3InteractiveCards() {
             {/* Título de la tarjeta centrado */}
             <div className="text-center mb-1">
               <h2
-                className="font-din text-[18px] text-card-title-18 font-bold text-[#303030] leading-snug"
+                className="font-din text-[18px] text-card-title-18 text-balance font-bold text-[#303030] leading-snug"
                 style={{ fontSize: '18px' }}
               >
-                Obtén descuentos por categorías
+                Únete al programa de beneficios para emprendedores
               </h2>
             </div>
 
@@ -457,8 +457,8 @@ export default function Proposal3InteractiveCards() {
             }
           }}
           className={`w-full bg-white rounded-3xl p-5 sm:p-6 border transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] relative select-none cursor-pointer pb-7 sm:pb-8 ${selectedCard === 'api'
-              ? 'border-2 border-[#48185A] shadow-xl ring-2 ring-[#48185A]/15 pb-7'
-              : 'border-gray-200/90 shadow-md hover:border-[#48185A]/40'
+            ? 'border-2 border-[#48185A] shadow-xl ring-2 ring-[#48185A]/15 pb-7'
+            : 'border-gray-200/90 shadow-md hover:border-[#48185A]/40'
             }`}
         >
           {/* Cabecera / Área superior de la tarjeta */}
@@ -620,10 +620,10 @@ export default function Proposal3InteractiveCards() {
         <div
           ref={cardBenefitsRef}
           className={`w-full bg-white rounded-3xl p-6 sm:p-8 lg:py-11 lg:px-9 border transition-all duration-300 ease-in-out flex flex-col relative ${selectedCard === 'benefits'
-              ? 'lg:w-[62%] border-2 border-[#48185A] shadow-xl ring-4 ring-[#48185A]/10 cursor-default'
-              : selectedCard === 'api'
-                ? 'lg:w-[38%] border-gray-200/90 shadow-md opacity-95 hover:opacity-100 hover:border-[#48185A]/40 cursor-pointer'
-                : 'lg:w-[50%] border-gray-200/90 shadow-lg hover:shadow-xl cursor-pointer'
+            ? 'lg:w-[62%] border-2 border-[#48185A] shadow-xl ring-4 ring-[#48185A]/10 cursor-default'
+            : selectedCard === 'api'
+              ? 'lg:w-[38%] border-gray-200/90 shadow-md opacity-95 hover:opacity-100 hover:border-[#48185A]/40 cursor-pointer'
+              : 'lg:w-[50%] border-gray-200/90 shadow-lg hover:shadow-xl cursor-pointer'
             }`}
           onClick={() => {
             if (!selectedCard) {
@@ -658,10 +658,10 @@ export default function Proposal3InteractiveCards() {
                     {/* Sección 1 (Izquierda): Título, Subtítulo y Categorías */}
                     <div className="md:col-span-6 flex flex-col items-center md:items-start text-center md:text-left">
                       <h4
-                        className="font-din text-[24px] text-card-title-desktop-24 font-bold text-[#303030] mb-1 leading-snug"
+                        className="font-din text-[24px] text-card-title-desktop-24 text-balance font-bold text-[#303030] mb-1 leading-snug"
                         style={{ fontSize: '24px' }}
                       >
-                        Obtén descuentos por categorías
+                        Únete al programa de beneficios para emprendedores
                       </h4>
                       <p className="font-nunito text-[14px] text-[#505050] font-medium mb-1.5" style={{ color: '#505050' }}>
                         Categorias
@@ -706,10 +706,10 @@ export default function Proposal3InteractiveCards() {
               <div className="flex flex-col items-center mb-7 sm:mb-8 lg:mb-10">
                 {/* Título de la tarjeta */}
                 <h2
-                  className="font-din text-[24px] text-card-title-desktop-24 font-bold text-[#303030] text-center mb-1 leading-snug"
+                  className="font-din text-[24px] text-card-title-desktop-24 text-balance font-bold text-[#303030] text-center mb-1 leading-snug"
                   style={{ fontSize: '24px' }}
                 >
-                  Obtén descuentos por categorías
+                  Únete al programa de beneficios para emprendedores
                 </h2>
 
                 {/* Subtítulo Categorías */}
@@ -769,10 +769,10 @@ export default function Proposal3InteractiveCards() {
         <div
           ref={cardApiRef}
           className={`w-full bg-white rounded-3xl p-6 sm:p-8 lg:py-11 lg:px-9 border transition-all duration-300 ease-in-out flex flex-col relative ${selectedCard === 'api'
-              ? 'lg:w-[62%] border-2 border-[#48185A] shadow-xl ring-4 ring-[#48185A]/10 cursor-default'
-              : selectedCard === 'benefits'
-                ? 'lg:w-[38%] border-gray-200/90 shadow-md opacity-95 hover:opacity-100 hover:border-[#48185A]/40 cursor-pointer'
-                : 'lg:w-[50%] border-gray-200/90 shadow-lg hover:shadow-xl cursor-pointer'
+            ? 'lg:w-[62%] border-2 border-[#48185A] shadow-xl ring-4 ring-[#48185A]/10 cursor-default'
+            : selectedCard === 'benefits'
+              ? 'lg:w-[38%] border-gray-200/90 shadow-md opacity-95 hover:opacity-100 hover:border-[#48185A]/40 cursor-pointer'
+              : 'lg:w-[50%] border-gray-200/90 shadow-lg hover:shadow-xl cursor-pointer'
             }`}
           onClick={() => {
             if (!selectedCard) {
