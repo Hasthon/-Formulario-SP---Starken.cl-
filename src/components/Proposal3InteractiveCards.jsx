@@ -260,34 +260,22 @@ export default function Proposal3InteractiveCards() {
       </div>
 
       {/* 2. ENCABEZADO PRINCIPAL CENTRADO (SEGÚN REFERENCIA) */}
-      <div className="text-center max-w-[840px] mx-auto mb-3.5 sm:mb-8 lg:mb-9">
+      <div className="text-center max-w-[840px] mx-auto mb-4 sm:mb-8 lg:mb-9">
         {/* Versión Mobile */}
         <div className="block lg:hidden">
           <h1
-            className="font-din text-balance font-bold text-[#48185A] tracking-tight leading-tight mb-1"
+            className="font-din text-balance font-bold text-[#48185A] tracking-tight leading-tight"
             style={{ fontSize: '20px' }}
           >
             Somos Partner el programa para pymes de Starken
           </h1>
-          <p
-            className="font-nunito text-base text-[16px] text-bajada-16 font-semibold text-[#505050] tracking-wide"
-            style={{ fontSize: '16px', color: '#505050' }}
-          >
-            y haz crecer tu negocio
-          </p>
         </div>
 
         {/* Versión Desktop */}
         <div className="hidden lg:block">
-          <h1 className="font-din text-[28px] text-main-title text-balance font-bold text-[#48185A] tracking-normal leading-tight mb-1.5">
+          <h1 className="font-din text-[28px] text-main-title text-balance font-bold text-[#48185A] tracking-normal leading-tight">
             Somos Partner el programa para pymes de Starken
           </h1>
-          <p
-            className="font-nunito text-base text-[16px] text-bajada-16 font-semibold text-[#505050] tracking-wide"
-            style={{ fontSize: '16px', color: '#505050' }}
-          >
-            y haz crecer tu negocio
-          </p>
         </div>
       </div>
 
